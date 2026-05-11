@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AniStudio - Pricing & Sign Up</title>
+
+  <div class="currency-toggle">
+  <button data-currency="£" class="currency-btn active">£ GBP</button>
+  <button data-currency="$" class="currency-btn">$ USD</button>
+  <button data-currency="€" class="currency-btn">€ EUR</button>
+</div>
+
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f4f4;
+      color: #333;
+    }
+
+.currency-toggle {
+  margin-bottom: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.currency-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.currency-btn.active {
+  background: #ff7a00;
+  color: #fff;
+  border-color: #c85f00;
+}
+
+
+    /* Top navigation */
+    .top-bar {
+      background: #ffffff;
+      border-bottom: 1px solid #dcdcdc;
+      padding: 10px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ff7a00;
+    }
+
+    .logo span {
+      color: #444;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #555;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    .nav-auth {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-auth a {
+      font-size: 13px;
+      text-decoration: none;
+      color: #555;
+    }
+
+    .social-login-btn {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 3px;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      background: #f7f7f7;
+    }
+
+    .social-login-btn.facebook {
+      color: #fff;
+      background: #3b5998;
+      border-color: #2f477a;
+    }
+
+    .social-login-btn.google {
+      color: #555;
+      background: #ffffff;
+    }
+
+    /* Main wrapper */
+    .page-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 40px 60px;
+    }
+
+    /* Signup hero block */
+    .signup-hero {
+      background: #ffffff;
+      border: 1px solid #dcdcdc;
+      border-radius: 6px;
+      padding: 20px 25px;
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .signup-hero-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #ffcc33;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: #fff;
+      font-weight: bold;
+      box-shadow: 0 2px 0 #e0a800;
+    }
+
+    .signup-hero-content h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: #444;
+    }
+
+    .signup-hero-content ul {
+      margin: 5px 0 12px;
+      padding-left: 18px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .signup-hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: #ff7a00;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #c85f00;
+    }
+
+    .btn-primary:hover {
+      background: #ff8f26;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: #555;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      padding: 8px 16px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #f7f7f7;
+    }
+
+    .edu-note {
+      font-size: 11px;
+      color: #777;
+    }
+
+    /* Pricing table */
+    .pricing-section {
+      margin-top: 30px;
+    }
+
+    .pricing-title {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #444;
+    }
+
+    .pricing-subtitle {
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 20px;
+    }
+
+    .pricing-table {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .plan {
+      background: #ffffff;
+      border: 1px solid #dcdcdc;
+      border-radius: 6px;
+      flex: 1;
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .plan-header {
+      padding: 12px 15px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .plan-header.agency {
+      background: #ff7a00;
+    }
+
+    .plan-header.pro {
+      background: #4a90e2;
+    }
+
+    .plan-header.starter {
+      background: #7ac943;
+    }
+
+    .plan-badge {
+      font-size: 11px;
+      background: rgba(0,0,0,0.15);
+      padding: 3px 6px;
+      border-radius: 3px;
+    }
+
+    .plan-body {
+      padding: 15px;
+      font-size: 13px;
+      color: #555;
+      flex: 1;
+    }
+
+    .plan-price {
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .plan-price span {
+      font-size: 13px;
+      font-weight: normal;
+      color: #777;
+    }
+
+    .plan-desc {
+      font-size: 12px;
+      color: #777;
+      margin-bottom: 10px;
+    }
+
+    .plan-features {
+      list-style: none;
+      padding-left: 0;
+      margin: 0 0 15px;
+      font-size: 12px;
+    }
+
+    .plan-features li::before {
+      content: "✔ ";
+      color: #7ac943;
+      font-weight: bold;
+    }
+
+    .plan-footer {
+      padding: 0 15px 15px;
+    }
+
+    .plan-footer .btn-primary {
+      width: 100%;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .plan-note {
+      font-size: 11px;
+      color: #888;
+      margin-top: 6px;
+    }
+
+    /* FAQ */
+    .faq-section {
+      margin-top: 40px;
+      background: #ffffff;
+      border: 1px solid #dcdcdc;
+      border-radius: 6px;
+      padding: 20px 25px;
+      font-size: 13px;
+    }
+
+    .faq-section h2 {
+      margin-top: 0;
+      font-size: 18px;
+      color: #444;
+    }
+
+    .faq-item {
+      margin-bottom: 12px;
+    }
+
+    .faq-item strong {
+      display: block;
+      margin-bottom: 3px;
+      color: #333;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 30px;
+      padding: 20px 40px 40px;
+      background: #ffffff;
+      border-top: 1px solid #dcdcdc;
+      font-size: 12px;
+      color: #777;
+    }
+
+    .footer-columns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-bottom: 15px;
+    }
+
+    .footer-column h4 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: #444;
+    }
+
+    .footer-column a {
+      display: block;
+      text-decoration: none;
+      color: #777;
+      margin-bottom: 3px;
+    }
+
+    .footer-column a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    @media (max-width: 800px) {
+      .signup-hero {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .pricing-table {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top navigation -->
+  <div class="top-bar">
+    <div class="logo">Ani<span>Studio</span></div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Pricing</a>
+      <a href="#">Explore</a>
+      <a href="#">Blog</a>
+    </div>
+    <div class="nav-auth">
+      <button class="social-login-btn facebook">Sign in with Facebook</button>
+      <button class="social-login-btn google">Sign in with Google</button>
+      <a href="#">Login</a>
+      <a href="#"><strong>Sign Up</strong></a>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- Signup hero -->
+    <div class="signup-hero">
+      <div class="signup-hero-icon">★</div>
+      <div class="signup-hero-content">
+        <h1>Sign up for a free AniStudio account</h1>
+        <ul>
+          <li>Create animated videos in minutes</li>
+          <li>Access Cartoon, Whiteboard & Infographics themes</li>
+          <li>Save projects in your personal AniStudio dashboard</li>
+        </ul>
+      </div>
+      <div class="signup-hero-buttons">
+        <button class="btn-primary" onclick="alert('This would go to your signup page.')">
+          SIGN UP FOR FREE
+        </button>
+        <button class="btn-secondary">
+          Are you a teacher or student? Click here
+        </button>
+        <div class="edu-note">
+          Special EDU plans available for classrooms and schools.
+        </div>
+      </div>
+    </div>
+
+    <!-- Pricing section -->
+    <div class="pricing-section">
+      <div class="pricing-title">Choose the AniStudio plan that fits you</div>
+      <div class="pricing-subtitle">
+        Start free, then upgrade when you’re ready for longer videos, HD exports and no AniStudio branding.
+      </div>
+
+      <div class="pricing-table">
+
+        <!-- Agency / Studio plan -->
+        <div class="plan">
+          <div class="plan-header agency">
+            <span>AniStudio Studio</span>
+            <span class="plan-badge">Best for agencies</span>
+          </div>
+          <div class="plan-body">
+            <div class="plan-price">£50 <span>/ month</span></div>
+            <div class="plan-desc">
+              For studios, agencies and pros who need full‑length HD videos with no branding.
+            </div>
+            <ul class="plan-features">
+              <li>Up to 20‑minute videos</li>
+              <li>Full HD exports</li>
+              <li>No AniStudio watermark</li>
+              <li>Commercial usage rights</li>
+              <li>Priority email support</li>
+            </ul>
+          </div>
+          <div class="plan-footer">
+            <button class="btn-primary">CHOOSE STUDIO PLAN</button>
+            <div class="plan-note">Perfect for designers, agencies and advertisers.</div>
+          </div>
+        </div>
+
+        <!-- Professional plan -->
+        <div class="plan">
+          <div class="plan-header pro">
+            <span>AniStudio Pro</span>
+            <span class="plan-badge">Most popular</span>
+          </div>
+          <div class="plan-body">
+            <div class="plan-price">£20 <span>/ month</span></div>
+            <div class="plan-desc">
+              Great for creators, educators and businesses who need polished HD explainers.
+            </div>
+            <ul class="plan-features">
+              <li>Up to 10‑minute videos</li>
+              <li>HD exports</li>
+              <li>No AniStudio watermark</li>
+              <li>All themes & assets unlocked</li>
+              <li>Standard email support</li>
+            </ul>
+          </div>
+          <div class="plan-footer">
+            <button class="btn-primary">CHOOSE PRO PLAN</button>
+            <div class="plan-note">Ideal for demos, explainers and presentations.</div>
+          </div>
+        </div>
+
+        <!-- Starter / Pay-per-use plan -->
+        <div class="plan">
+          <div class="plan-header starter">
+            <span>Starter / Pay‑Per‑Export</span>
+            <span class="plan-badge">No monthly fee</span>
+          </div>
+          <div class="plan-body">
+            <div class="plan-price">£8 <span>per export</span></div>
+            <div class="plan-desc">
+              Only pay when you need to download a finished video in HD.
+            </div>
+            <ul class="plan-features">
+              <li>Create unlimited projects</li>
+              <li>Pay only when exporting</li>
+              <li>HD export credits</li>
+              <li>Short videos (up to 5 minutes)</li>
+              <li>Basic support</li>
+            </ul>
+          </div>
+          <div class="plan-footer">
+            <button class="btn-primary">VIEW EXPORT OPTIONS</button>
+            <div class="plan-note">Great for occasional users and small projects.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <strong>Can I start for free?</strong>
+        Yes. You can create an AniStudio account for free and experiment with projects before upgrading.
+      </div>
+
+      <div class="faq-item">
+        <strong>What’s the difference between Pro and Studio?</strong>
+        Pro is perfect for regular creators and educators. Studio is designed for agencies and studios who need longer videos, full HD and commercial usage.
+      </div>
+
+      <div class="faq-item">
+        <strong>Can I cancel anytime?</strong>
+        Yes. You can cancel your subscription at any time and your account will stay on the free tier.
+      </div>
+
+      <div class="faq-item">
+        <strong>Do you offer education plans?</strong>
+        Yes. We offer special pricing for schools, teachers and students. Click the education link above to learn more.
+      </div>
+
+      <div class="faq-item">
+        <strong>What payment methods do you accept?</strong>
+        Major credit and debit cards. In the future, we may add more options depending on demand.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-columns">
+      <div class="footer-column">
+        <h4>AniStudio</h4>
+        <a href="#">About</a>
+        <a href="#">Pricing</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-column">
+        <h4>Resources</h4>
+        <a href="#">Tutorials</a>
+        <a href="#">Templates</a>
+        <a href="#">Help Center</a>
+      </div>
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div class="footer-column">
+        <h4>Community</h4>
+        <a href="#">User Gallery</a>
+        <a href="#">Feature Requests</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 AniStudio. All rights reserved.
+    </div>
+  </div>
+
+<script>
+  const userLocale = navigator.language || navigator.userLanguage;
+  let currency = "£";
+
+  if (userLocale.startsWith("en-US")) currency = "$";
+  if (userLocale.startsWith("en-CA")) currency = "CA$";
+  if (userLocale.startsWith("en-AU")) currency = "A$";
+  if (userLocale.startsWith("en-NZ")) currency = "NZ$";
+  if (userLocale.startsWith("en-IN")) currency = "₹";
+  if (userLocale.startsWith("en-ZA")) currency = "R";
+
+  document.querySelectorAll(".plan-price").forEach(el => {
+    el.innerHTML = el.innerHTML.replace("£", currency);
+  });
+</script>
+
+<script>
+  function setCurrency(symbol) {
+    document.querySelectorAll(".plan-price").forEach(el => {
+      el.innerHTML = el.innerHTML.replace(/£|\$|€/g, symbol);
+    });
+
+    document.querySelectorAll(".currency-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.currency === symbol);
+    });
+
+    localStorage.setItem("anistudioCurrency", symbol);
+  }
+
+  // Load saved preference or auto-detect
+  const saved = localStorage.getItem("anistudioCurrency");
+  const locale = navigator.language || navigator.userLanguage;
+
+  let auto = "£";
+  if (locale.includes("US")) auto = "$";
+  if (locale.includes("EU") || locale.includes("FR") || locale.includes("DE")) auto = "€";
+
+  setCurrency(saved || auto);
+
+  // Add click listeners
+  document.querySelectorAll(".currency-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setCurrency(btn.dataset.currency);
+    });
+  });
+</script>
+
+
+</body>
+</html>

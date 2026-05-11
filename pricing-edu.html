@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AniStudio EDU Pricing</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f4f4;
+      color: #333;
+    }
+
+    /* Top navigation */
+    .top-bar {
+      background: #ffffff;
+      border-bottom: 1px solid #dcdcdc;
+      padding: 10px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ff7a00;
+    }
+
+    .logo span {
+      color: #444;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #555;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    .nav-auth {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-auth a {
+      font-size: 13px;
+      text-decoration: none;
+      color: #555;
+    }
+
+    /* Page wrapper */
+    .page-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 40px 60px;
+    }
+
+    /* EDU hero */
+    .edu-hero {
+      background: #ffffff;
+      border: 1px solid #dcdcdc;
+      border-radius: 6px;
+      padding: 25px;
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .edu-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #7ac943;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: #fff;
+      font-weight: bold;
+      box-shadow: 0 2px 0 #5ea532;
+    }
+
+    .edu-hero h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: #444;
+    }
+
+    .edu-hero ul {
+      margin: 5px 0 12px;
+      padding-left: 18px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .btn-primary {
+      background: #ff7a00;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #c85f00;
+    }
+
+    .btn-primary:hover {
+      background: #ff8f26;
+    }
+
+    /* Currency toggle */
+    .currency-toggle {
+      margin: 20px 0;
+      display: flex;
+      gap: 10px;
+    }
+
+    .currency-btn {
+      padding: 6px 12px;
+      font-size: 12px;
+      border: 1px solid #ccc;
+      background: #fff;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .currency-btn.active {
+      background: #ff7a00;
+      color: #fff;
+      border-color: #c85f00;
+    }
+
+    /* Pricing table */
+    .pricing-table {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .plan {
+      background: #ffffff;
+      border: 1px solid #dcdcdc;
+      border-radius: 6px;
+      flex: 1;
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan-header {
+      padding: 12px 15px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .teacher {
+      background: #4a90e2;
+    }
+
+    .student {
+      background: #7ac943;
+    }
+
+    .plan-body {
+      padding: 15px;
+      font-size: 13px;
+      color: #555;
+      flex: 1;
+    }
+
+    .plan-price {
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .plan-price span {
+      font-size: 13px;
+      font-weight: normal;
+      color: #777;
+    }
+
+    .plan-features {
+      list-style: none;
+      padding-left: 0;
+      margin: 0 0 15px;
+      font-size: 12px;
+    }
+
+    .plan-features li::before {
+      content: "✔ ";
+      color: #7ac943;
+      font-weight: bold;
+    }
+
+    .plan-footer {
+      padding: 0 15px 15px;
+    }
+
+    /* Comparison table */
+    .comparison {
+      margin-top: 40px;
+      background: #ffffff;
+      border: 1px solid #dcdcdc;
+      border-radius: 6px;
+      padding: 20px;
+    }
+
+    .comparison table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .comparison th, .comparison td {
+      border-bottom: 1px solid #e0e0e0;
+      padding: 10px;
+      text-align: left;
+    }
+
+    .comparison th {
+      background: #fafafa;
+      font-weight: bold;
+    }
+
+    /* FAQ */
+    .faq-section {
+      margin-top: 40px;
+      background: #ffffff;
+      border: 1px solid #dcdcdc;
+      border-radius: 6px;
+      padding: 20px 25px;
+      font-size: 13px;
+    }
+
+    .faq-section h2 {
+      margin-top: 0;
+      font-size: 18px;
+      color: #444;
+    }
+
+    .faq-item {
+      margin-bottom: 12px;
+    }
+
+    .faq-item strong {
+      display: block;
+      margin-bottom: 3px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="logo">Ani<span>Studio</span></div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Pricing</a>
+      <a href="#">EDU</a>
+      <a href="#">Blog</a>
+    </div>
+    <div class="nav-auth">
+      <a href="#">Login</a>
+      <a href="#"><strong>Sign Up</strong></a>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- EDU Hero -->
+    <div class="edu-hero">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <h1>AniStudio for Education</h1>
+        <ul>
+          <li>Perfect for classrooms, teachers and students</li>
+          <li>Create animated lessons and presentations</li>
+          <li>Safe, simple and school‑friendly</li>
+        </ul>
+        <button class="btn-primary">SIGN UP FOR FREE</button>
+      </div>
+    </div>
+
+    <!-- Currency Toggle -->
+    <div class="currency-toggle">
+      <button data-currency="£" class="currency-btn active">£ GBP</button>
+      <button data-currency="$" class="currency-btn">$ USD</button>
+      <button data-currency="€" class="currency-btn">€ EUR</button>
+    </div>
+
+    <!-- Pricing Table -->
+    <div class="pricing-table">
+
+      <!-- Teacher Plan -->
+      <div class="plan">
+        <div class="plan-header teacher">Teacher Plan</div>
+        <div class="plan-body">
+          <div class="plan-price">£20 <span>/ month</span></div>
+          <ul class="plan-features">
+            <li>Create unlimited lessons</li>
+            <li>Full HD exports</li>
+            <li>No AniStudio watermark</li>
+            <li>Classroom management tools</li>
+            <li>Upload your own assets</li>
+          </ul>
+        </div>
+        <div class="plan-footer">
+          <button class="btn-primary">CHOOSE TEACHER PLAN</button>
+        </div>
+      </div>
+
+      <!-- Student Plan -->
+      <div class="plan">
+        <div class="plan-header student">Student Plan</div>
+        <div class="plan-body">
+          <div class="plan-price">£8 <span>per export</span></div>
+          <ul class="plan-features">
+            <li>Create unlimited projects</li>
+            <li>HD exports</li>
+            <li>Safe for school accounts</li>
+            <li>Basic support</li>
+          </ul>
+        </div>
+        <div class="plan-footer">
+          <button class="btn-primary">CHOOSE STUDENT PLAN</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Comparison Table -->
+    <div class="comparison">
+      <h2>Teacher vs Student Features</h2>
+      <table>
+        <tr>
+          <th>Feature</th>
+          <th>Teacher</th>
+          <th>Student</th>
+        </tr>
+        <tr>
+          <td>Unlimited Projects</td>
+          <td>✔</td>
+          <td>✔</td>
+        </tr>
+        <tr>
+          <td>Full HD Export</td>
+          <td>✔</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>No Watermark</td>
+          <td>✔</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>Classroom Tools</td>
+          <td>✔</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>Safe Student Accounts</td>
+          <td>✔</td>
+          <td>✔</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <strong>Is AniStudio safe for schools?</strong>
+        Yes. Student accounts are restricted, private and designed for classroom use.
+      </div>
+
+      <div class="faq-item">
+        <strong>Can teachers manage student projects?</strong>
+        Yes. The Teacher Plan includes classroom management tools.
+      </div>
+
+      <div class="faq-item">
+        <strong>Do students need to pay monthly?</strong>
+        No. Students only pay when exporting a finished video.
+      </div>
+
+      <div class="faq-item">
+        <strong>Can we use AniStudio on school computers?</strong>
+        Yes. AniStudio works in any modern browser on Windows, Mac or Chromebooks.
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Currency Script -->
+  <script>
+    function setCurrency(symbol) {
+      document.querySelectorAll(".plan-price").forEach(el => {
+        el.innerHTML = el.innerHTML.replace(/£|\$|€/g, symbol);
+      });
+
+      document.querySelectorAll(".currency-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.currency === symbol);
+      });
+
+      localStorage.setItem("anistudioCurrency", symbol);
+    }
+
+    const saved = localStorage.getItem("anistudioCurrency");
+    const locale = navigator.language || navigator.userLanguage;
+
+    let auto = "£";
+    if (locale.includes("US")) auto = "$";
+    if (locale.includes("EU") || locale.includes("FR") || locale.includes("DE")) auto = "€";
+
+    setCurrency(saved || auto);
+
+    document.querySelectorAll(".currency-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setCurrency(btn.dataset.currency);
+      });
+    });
+  </script>
+
+</body>
+</html>

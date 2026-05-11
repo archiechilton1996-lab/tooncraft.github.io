@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AniStudio – Amazing Videos, Awesome Presentations!</title>
+
+<style>
+
+/* GLOBAL */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fdfdfd;
+    color: #333;
+}
+
+/* NAV */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background: linear-gradient(#ffffff, #e9e9e9);
+    border-bottom: 1px solid #cfcfcf;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #00AEEF; /* Correct brand colour */
+    text-shadow: 0 1px 0 #fff;
+}
+
+.top-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.top-nav a {
+    text-decoration: none;
+    color: #444;
+    font-weight: bold;
+}
+
+/* HERO */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 70px 40px;
+    background: linear-gradient(#00AEEF, #66D4FF);
+    color: white;
+}
+
+.hero-left {
+    max-width: 50%;
+}
+
+.hero-left h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.hero-left p {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.cta {
+    background: #FF3366;
+    color: white;
+    padding: 18px 36px;
+    border: none;
+    border-radius: 10px;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.25);
+}
+
+.edu-badge {
+    margin-top: 15px;
+    background: #FFD200;
+    padding: 8px 14px;
+    border-radius: 6px;
+    display: inline-block;
+    font-size: 14px;
+    color: #333;
+}
+
+.hero-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-placeholder img {
+    width: 480px;
+    height: 270px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* GALLERY */
+.gallery {
+    padding: 50px 40px;
+    text-align: center;
+}
+
+.gallery h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #00AEEF;
+}
+
+.gallery-row {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.thumb {
+    width: 280px;
+    height: 160px;
+    background: #ddd;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+/* TESTIMONIAL */
+.testimonial {
+    padding: 50px;
+    background: #f7f7f7;
+    text-align: center;
+    font-style: italic;
+    font-size: 20px;
+}
+
+/* FOOTER */
+footer {
+    background: #333;
+    color: #eee;
+    padding: 50px 40px;
+}
+
+.footer-columns {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+footer h3 {
+    margin-bottom: 10px;
+}
+
+footer a {
+    color: #eee;
+    text-decoration: none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="top-nav">
+    <div class="logo">AniStudio</div>
+    <ul>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Login</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="hero-left">
+        <h1>Create Animated Videos & Presentations</h1>
+        <p>Fast. Fun. Free.</p>
+        <button class="cta">Sign Up Free</button>
+        <div class="edu-badge">Teachers & Students</div>
+    </div>
+
+    <div class="hero-right">
+        <div class="video-placeholder">
+            <img src="placeholder.jpg" alt="Promo Video">
+        </div>
+    </div>
+</section>
+
+<section class="gallery">
+    <h2>Made With AniStudio</h2>
+    <div class="gallery-row">
+        <div class="thumb"></div>
+        <div class="thumb"></div>
+        <div class="thumb"></div>
+    </div>
+</section>
+
+<section class="testimonial">
+    “AniStudio helped me create my first animated video in minutes!”
+    <br><br>
+    – A Happy User
+</section>
+
+<footer>
+    <div class="footer-columns">
+        <div class="col">
+            <h3>AniStudio</h3>
+            <p>Amazing videos, awesome presentations!</p>
+        </div>
+        <div class="col">
+            <h3>Links</h3>
+            <ul>
+                <li><a href="#">Support</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Marketplace</a></li>
+            </ul>
+        </div>
+        <div class="col">
+            <h3>Follow Us</h3>
+            <ul>
+                <li><a href="#">Facebook</a></li>
+                <li><a href="#">Twitter</a></li>
+            </ul>
+        </div>
+    </div>
+    <p>© 2026 AniStudio</p>
+</footer>
+
+</body>
+</html>
